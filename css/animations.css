@@ -1,0 +1,358 @@
+/* =========================================================
+   CLOUDS
+   ========================================================= */
+/* =========================================================
+   CLOUD ANIMATIONS
+   ========================================================= */
+
+.cloud-1 {
+    animation: cloud-drift-small 8s ease-in-out infinite alternate;
+}
+
+.cloud-2 {
+    animation: cloud-drift-medium 11s ease-in-out infinite alternate-reverse;
+}
+
+.cloud-3 {
+    animation: cloud-drift-large 14s ease-in-out infinite alternate;
+}
+
+.cloud-4 {
+    animation: cloud-drift-small 10s ease-in-out infinite alternate-reverse;
+}
+
+.cloud-5 {
+    animation: cloud-drift-medium 16s ease-in-out infinite alternate;
+}
+
+
+/* Small clouds move gently */
+@keyframes cloud-drift-small {
+    from {
+        translate: -15px 0;
+    }
+
+    to {
+        translate: 25px -7px;
+    }
+}
+
+
+/* Medium clouds move a little farther */
+@keyframes cloud-drift-medium {
+    from {
+        translate: -22px 3px;
+    }
+
+    to {
+        translate: 32px -7px;
+    }
+}
+
+
+/* Large hero cloud has the widest movement */
+@keyframes cloud-drift-large {
+    from {
+        translate: -30px 4px;
+    }
+
+    to {
+        translate: 40px -9px;
+    }
+}
+
+.sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cloud {
+    position: absolute;
+
+    /* Lets the sky color bleed through */
+    opacity: 0.58;
+
+    filter:
+        drop-shadow(
+            0 12px 24px rgba(80, 130, 155, 0.05)
+        );
+}
+
+.cloud-shape {
+    position: relative;
+
+    background: #ffffff;
+
+    border-radius: 999px;
+}
+
+.cloud-shape::before,
+.cloud-shape::after {
+    content: "";
+
+    position: absolute;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+}
+
+
+/* -------------------------
+   CLOUD 1
+   Upper-left, small
+------------------------- */
+
+/* Upper-left — floats above the eyebrow */
+.cloud-1 {
+    top: 16%;
+    left: 9%;
+    opacity: 0.75;
+}
+
+.cloud-1 .cloud-shape {
+    width: 140px;
+    height: 38px;
+}
+
+.cloud-1 .cloud-shape::before {
+    width: 62px;
+    height: 62px;
+
+    left: 22px;
+    bottom: 7px;
+}
+
+.cloud-1 .cloud-shape::after {
+    width: 82px;
+    height: 82px;
+
+    right: 15px;
+    bottom: 3px;
+}
+
+
+/* -------------------------
+   CLOUD 2
+   Upper-right
+------------------------- */
+
+/* Upper-right — large background cloud */
+.cloud-2 {
+    top: 15%;
+    right: 7%;
+    opacity: 0.82;
+}
+
+.cloud-2 .cloud-shape {
+    width: 205px;
+    height: 43px;
+}
+
+.cloud-2 .cloud-shape::before {
+    width: 82px;
+    height: 75px;
+
+    left: 32px;
+    bottom: 7px;
+}
+
+.cloud-2 .cloud-shape::after {
+    width: 110px;
+    height: 100px;
+
+    right: 26px;
+    bottom: 3px;
+}
+
+
+/* -------------------------
+   CLOUD 3
+   Main hero cloud
+
+   Large cloud positioned to the right
+   of the name.
+------------------------- */
+
+/* Main right cloud — balances the name */
+.cloud-3 {
+    top: 52%;
+    right: 10%;
+    opacity: 0.9;
+    scale: 2.0;
+}
+
+
+.cloud-3 .cloud-shape {
+    width: 310px;
+    height: 65px;
+}
+
+.cloud-3 .cloud-shape::before {
+    width: 130px;
+    height: 125px;
+
+    left: 42px;
+    bottom: 10px;
+}
+
+.cloud-3 .cloud-shape::after {
+    width: 165px;
+    height: 155px;
+
+    right: 34px;
+    bottom: 4px;
+}
+
+
+/* -------------------------
+   CLOUD 4
+   Small lower cloud
+------------------------- */
+
+/* Lower-middle — should be visible, not tiny */
+.cloud-4 {
+    bottom: 12%;
+    left: 43%;
+    opacity: 0;
+
+    scale: 2.0
+    
+}
+
+
+.cloud-4 .cloud-shape {
+    width: 115px;
+    height: 30px;
+}
+
+.cloud-4 .cloud-shape::before {
+    width: 48px;
+    height: 48px;
+
+    left: 18px;
+    bottom: 5px;
+}
+
+.cloud-4 .cloud-shape::after {
+    width: 62px;
+    height: 60px;
+
+    right: 13px;
+    bottom: 2px;
+}
+
+.cloud-5 .cloud-shape {
+    width: 175px;
+    height: 40px;
+}
+
+.cloud-5 .cloud-shape::before {
+    width: 70px;
+    height: 70px;
+
+    left: 28px;
+    bottom: 7px;
+}
+
+.cloud-5 .cloud-shape::after {
+    width: 90px;
+    height: 85px;
+
+    right: 20px;
+    bottom: 3px;
+}
+
+.cloud-5 {
+    bottom: 20%;
+    left: 7%;
+    opacity: 0.55;
+}
+/* -------------------------
+   SCROLL INDICATOR
+------------------------- */
+
+.scroll-arrow {
+    animation: arrow-float 1.8s ease-in-out infinite;
+}
+
+
+@keyframes arrow-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+
+}
+
+
+/* =========================================================
+   SCROLL REVEALS
+   ========================================================= */
+
+/*
+   JavaScript adds .visible when an element enters
+   the viewport.
+
+   Keeping this animation subtle is intentional.
+   The site should feel polished rather than busy.
+*/
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.2, .8, .2, 1);
+}
+
+
+.reveal.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+/*
+   Respect users who have disabled motion
+   in their operating system.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+
+    .reveal {
+        opacity: 1;
+
+        transform: none;
+    }
+
+}
