@@ -38,7 +38,7 @@ export const projects = [
 
     images: {
         homepage: "assets/images/projects/syc/syc_homepage.avif",
-        admin: "assets/images/projects/syc/syc_admin_dashboard.avif"
+        admin: "assets/images/projects/syc/syc_admin_dashboard.jpg"
     },
 
     imageDimensions: {
