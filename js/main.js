@@ -1,4 +1,5 @@
 import { projects } from "./projects.js";
+import { setupMobileNavigation } from "./navigation.js";
 
 
 /*
@@ -13,6 +14,13 @@ function createProject(project, index) {
 
     projectElement.className = "project reveal";
 
+    const imageDimensions =
+        project.imageDimensions?.homepage;
+
+    const imageSizeAttributes =
+        imageDimensions
+            ? `width="${imageDimensions.width}" height="${imageDimensions.height}"`
+            : "";
 
     /*
      * If an image exists, display it.
@@ -26,6 +34,9 @@ function createProject(project, index) {
                 src="${project.image}"
                 alt="${project.title}"
                 class="project-image"
+                loading="lazy"
+                decoding="async"
+                ${imageSizeAttributes}
             >
         `
         : `
@@ -135,6 +146,8 @@ function setupNavigation() {
         return;
     }
 
+    setupMobileNavigation();
+
 
     function updateHeader() {
 
@@ -237,6 +250,229 @@ function setCurrentYear() {
 
 }
 
+/*
+ * =========================================================
+ * THEME
+ * =========================================================
+ */
+
+function setupTheme() {
+
+    const toggle =
+        document.getElementById("theme-toggle");
+
+    const label =
+        toggle?.querySelector(".theme-label");
+
+
+    if (!toggle || !label) {
+        return;
+    }
+
+    let shootingStarTimer;
+    const activeShootingStars = [];
+
+
+    function spawnShootingStar() {
+
+        if (
+            document.documentElement.dataset.theme !== "dark"
+            || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            || activeShootingStars.length >= 3
+        ) {
+            return;
+        }
+
+
+        const starsContainer =
+            document.querySelector(".hero .stars");
+
+
+        if (!starsContainer) {
+            return;
+        }
+
+
+        const shootingStar =
+            document.createElement("span");
+
+        const topPercent =
+            -12 + Math.random() * 40;
+
+        const leftPercent =
+            101 + Math.random() * 4;
+
+        const topPixels =
+            window.innerHeight * topPercent / 100;
+
+        const leftPixels =
+            window.innerWidth * leftPercent / 100;
+
+        const travelDistance =
+            Math.min(
+                1000,
+                (leftPixels - 8) / Math.SQRT1_2,
+                (window.innerHeight - topPixels - 8) / Math.SQRT1_2
+            );
+
+
+        shootingStar.className = "shooting-star";
+        shootingStar.setAttribute("aria-hidden", "true");
+        shootingStar.style.setProperty(
+            "--shooting-top",
+            `${topPercent}%`
+        );
+        shootingStar.style.setProperty(
+            "--shooting-left",
+            `${leftPercent}%`
+        );
+        shootingStar.style.setProperty(
+            "--shooting-distance",
+            `${-travelDistance}px`
+        );
+        shootingStar.style.setProperty(
+            "--shooting-duration",
+            `${2.2 + Math.random() * 2.3}s`
+        );
+
+        activeShootingStars.push(shootingStar);
+
+        shootingStar.addEventListener(
+            "animationend",
+            () => {
+                shootingStar.remove();
+                const activeIndex =
+                    activeShootingStars.indexOf(shootingStar);
+
+                if (activeIndex !== -1) {
+                    activeShootingStars.splice(activeIndex, 1);
+                }
+            },
+            { once: true }
+        );
+
+
+        starsContainer.appendChild(shootingStar);
+
+    }
+
+
+    function scheduleShootingStar() {
+
+        window.clearTimeout(shootingStarTimer);
+
+
+        if (
+            document.documentElement.dataset.theme !== "dark"
+            || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+            activeShootingStars.forEach(
+                shootingStar => shootingStar.remove()
+            );
+            activeShootingStars.length = 0;
+            return;
+        }
+
+
+        const delay =
+            4000 + Math.floor(Math.random() * 4001);
+
+
+        shootingStarTimer =
+            window.setTimeout(() => {
+
+                const burstRoll = Math.random();
+                const burstSize =
+                    burstRoll < 0.5
+                        ? 1
+                        : burstRoll < 0.9
+                            ? 2
+                            : 3;
+
+
+                for (let index = 0; index < burstSize; index += 1) {
+                    spawnShootingStar();
+                }
+
+
+                scheduleShootingStar();
+
+            }, delay);
+
+    }
+
+
+    /*
+     * Restore the visitor's previous choice.
+     */
+    const savedTheme =
+        localStorage.getItem("portfolio-theme");
+
+
+    if (savedTheme === "dark") {
+        document.documentElement.dataset.theme = "dark";
+    }
+
+
+    function updateThemeButton() {
+
+        const isDark =
+            document.documentElement.dataset.theme === "dark";
+
+
+        label.textContent =
+            isDark ? "Day Mode" : "Night Mode";
+
+
+        toggle.setAttribute(
+            "aria-label",
+            isDark
+                ? "Switch to day mode"
+                : "Switch to night mode"
+        );
+        toggle.setAttribute("aria-pressed", String(isDark));
+
+        scheduleShootingStar();
+
+    }
+
+
+    toggle.addEventListener("click", () => {
+
+        const isDark =
+            document.documentElement.dataset.theme === "dark";
+
+
+        if (isDark) {
+
+            delete document.documentElement.dataset.theme;
+
+            localStorage.setItem(
+                "portfolio-theme",
+                "light"
+            );
+
+        }
+        else {
+
+            document.documentElement.dataset.theme = "dark";
+
+            localStorage.setItem(
+                "portfolio-theme",
+                "dark"
+            );
+
+        }
+
+
+        updateThemeButton();
+
+    });
+
+
+    updateThemeButton();
+
+}
 
 /*
  * =========================================================
@@ -257,6 +493,8 @@ function init() {
     setupScrollReveals();
 
     setCurrentYear();
+
+    setupTheme();
 
 }
 

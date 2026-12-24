@@ -25,7 +25,7 @@ export const projects = [
     year: "2026",
 
     description:
-        "A custom website and content management system built for the Sudanese Youth Center.",
+        "A custom website and content management system built for Sudanese Youth for Change.",
 
     technologies: [
         "JavaScript",
@@ -34,63 +34,23 @@ export const projects = [
         "CSS"
     ],
 
-    image: "assets/images/projects/syc/syc_homepage.png",
+    image: "assets/images/projects/syc/syc_homepage.avif",
 
     images: {
-        homepage: "assets/images/projects/syc/syc_homepage.png",
-        admin: "assets/images/projects/syc/syc_admin_dashboard.png"
+        homepage: "assets/images/projects/syc/syc_homepage.avif",
+        admin: "assets/images/projects/syc/syc_admin_dashboard.avif"
+    },
+
+    imageDimensions: {
+        homepage: { width: 1800, height: 1000 },
+        admin: { width: 1800, height: 1001 }
     },
 
     liveUrl: "https://sycaz.org",
 
     featured: true
-},
+}
 
-    {
-        id: "project-two",
-
-        title: "Project Two",
-
-        category: "Software",
-
-        year: "2026",
-
-        description:
-            "Replace this project with another piece of work you want to showcase.",
-
-        technologies: [
-            "Python",
-            "C",
-            "Linux"
-        ],
-
-        image: null,
-
-        featured: true
-    },
-
-
-    {
-        id: "project-three",
-
-        title: "Project Three",
-
-        category: "Computer Science",
-
-        year: "2026",
-
-        description:
-            "Another project can go here. The layout automatically alternates as projects are added.",
-
-        technologies: [
-            "JavaScript",
-            "HTML",
-            "CSS"
-        ],
-
-        image: null,
-
-        featured: true
-    }
+        
 
 ];

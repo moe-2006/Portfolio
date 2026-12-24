@@ -1,4 +1,5 @@
 import { projects } from "./projects.js";
+import { setupMobileNavigation } from "./navigation.js";
 
 
 /*
@@ -70,9 +71,15 @@ function renderProject(project) {
     const heroImage =
         project.images?.homepage || project.image;
 
+    const heroImageDimensions =
+        project.imageDimensions?.homepage;
+
 
     const adminImage =
         project.images?.admin;
+
+    const adminImageDimensions =
+        project.imageDimensions?.admin;
 
 
     container.innerHTML = `
@@ -91,6 +98,21 @@ function renderProject(project) {
 
                 <div class="cloud cloud-2">
                     <div class="cloud-shape"></div>
+                </div>
+
+                <div class="stars" aria-hidden="true">
+                    <span class="star star-1"></span>
+                    <span class="star star-2"></span>
+                    <span class="star star-3"></span>
+                    <span class="star star-4"></span>
+                    <span class="star star-5"></span>
+                    <span class="star star-6"></span>
+                    <span class="star star-7"></span>
+                    <span class="star star-8"></span>
+                    <span class="star star-9"></span>
+                    <span class="star star-10"></span>
+                    <span class="star star-11"></span>
+                    <span class="star star-12"></span>
                 </div>
 
             </div>
@@ -142,6 +164,8 @@ function renderProject(project) {
                         <img
                             src="${heroImage}"
                             alt="${project.title} public website"
+                            decoding="async"
+                            ${heroImageDimensions ? `width="${heroImageDimensions.width}" height="${heroImageDimensions.height}"` : ""}
                         >
 
                     </div>
@@ -166,16 +190,15 @@ function renderProject(project) {
                 <div class="case-content reveal">
 
                     <h2>
-                        More than a public website.
+                        The challenge.
                     </h2>
 
                     <p>
                         Sudanese Youth for Change needed a public-facing
-                        website for its community work, events, news,
-                        and endorsed fundraising initiatives — while
-                        also making that content manageable without
-                        requiring organization leadership to edit
-                        the site's source code.
+                        website to share its community work, events, news,
+                        and endorsed fundraisers. Its team also needed to
+                        keep that content current without editing the site's
+                        code.
                     </p>
 
                 </div>
@@ -229,6 +252,9 @@ function renderProject(project) {
                             <img
                                 src="${adminImage}"
                                 alt="Sudanese Youth for Change admin dashboard"
+                                loading="lazy"
+                                decoding="async"
+                                ${adminImageDimensions ? `width="${adminImageDimensions.width}" height="${adminImageDimensions.height}"` : ""}
                             >
 
                         </div>
@@ -415,12 +441,6 @@ function renderProject(project) {
         ============================================== -->
 
         <section class="project-cta">
-
-            <div class="cloud cloud-contact" aria-hidden="true">
-                <div class="cloud-shape"></div>
-            </div>
-
-
             <div class="project-cta-inner">
 
                 <p>
@@ -502,6 +522,219 @@ function setupScrollReveals() {
 
 /*
  * =========================================================
+ * THEME
+ * =========================================================
+ */
+
+function setupTheme() {
+
+    const toggle =
+        document.getElementById("theme-toggle");
+
+    const label =
+        toggle?.querySelector(".theme-label");
+
+
+    if (!toggle || !label) {
+        return;
+    }
+
+    let shootingStarTimer;
+    const activeShootingStars = [];
+
+
+    function spawnShootingStar() {
+
+        if (
+            document.documentElement.dataset.theme !== "dark"
+            || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            || activeShootingStars.length >= 3
+        ) {
+            return;
+        }
+
+
+        const starsContainer =
+            document.querySelector(".project-hero .stars");
+
+
+        if (!starsContainer) {
+            return;
+        }
+
+
+        const shootingStar =
+            document.createElement("span");
+
+        const topPercent =
+            -12 + Math.random() * 40;
+
+        const leftPercent =
+            101 + Math.random() * 4;
+
+        const topPixels =
+            window.innerHeight * topPercent / 100;
+
+        const leftPixels =
+            window.innerWidth * leftPercent / 100;
+
+        const travelDistance =
+            Math.min(
+                1000,
+                (leftPixels - 8) / Math.SQRT1_2,
+                (window.innerHeight - topPixels - 8) / Math.SQRT1_2
+            );
+
+
+        shootingStar.className = "shooting-star";
+        shootingStar.setAttribute("aria-hidden", "true");
+        shootingStar.style.setProperty(
+            "--shooting-top",
+            `${topPercent}%`
+        );
+        shootingStar.style.setProperty(
+            "--shooting-left",
+            `${leftPercent}%`
+        );
+        shootingStar.style.setProperty(
+            "--shooting-distance",
+            `${-travelDistance}px`
+        );
+        shootingStar.style.setProperty(
+            "--shooting-duration",
+            `${2.2 + Math.random() * 2.3}s`
+        );
+
+        activeShootingStars.push(shootingStar);
+
+        shootingStar.addEventListener(
+            "animationend",
+            () => {
+                shootingStar.remove();
+                const activeIndex =
+                    activeShootingStars.indexOf(shootingStar);
+
+                if (activeIndex !== -1) {
+                    activeShootingStars.splice(activeIndex, 1);
+                }
+            },
+            { once: true }
+        );
+
+
+        starsContainer.appendChild(shootingStar);
+
+    }
+
+
+    function scheduleShootingStar() {
+
+        window.clearTimeout(shootingStarTimer);
+
+
+        if (
+            document.documentElement.dataset.theme !== "dark"
+            || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+            activeShootingStars.forEach(
+                shootingStar => shootingStar.remove()
+            );
+            activeShootingStars.length = 0;
+            return;
+        }
+
+
+        const delay =
+            4000 + Math.floor(Math.random() * 4001);
+
+
+        shootingStarTimer =
+            window.setTimeout(() => {
+
+                const burstRoll = Math.random();
+                const burstSize =
+                    burstRoll < 0.5
+                        ? 1
+                        : burstRoll < 0.9
+                            ? 2
+                            : 3;
+
+
+                for (let index = 0; index < burstSize; index += 1) {
+                    spawnShootingStar();
+                }
+
+
+                scheduleShootingStar();
+
+            }, delay);
+
+    }
+
+
+    function updateThemeButton() {
+
+        const isDark =
+            document.documentElement.dataset.theme === "dark";
+
+
+        label.textContent =
+            isDark ? "Day Mode" : "Night Mode";
+
+
+        toggle.setAttribute(
+            "aria-label",
+            isDark
+                ? "Switch to day mode"
+                : "Switch to night mode"
+        );
+        toggle.setAttribute("aria-pressed", String(isDark));
+
+        scheduleShootingStar();
+
+    }
+
+
+    toggle.addEventListener("click", () => {
+
+        const isDark =
+            document.documentElement.dataset.theme === "dark";
+
+
+        if (isDark) {
+
+            delete document.documentElement.dataset.theme;
+
+            localStorage.setItem(
+                "portfolio-theme",
+                "light"
+            );
+
+        }
+        else {
+
+            document.documentElement.dataset.theme = "dark";
+
+            localStorage.setItem(
+                "portfolio-theme",
+                "dark"
+            );
+
+        }
+
+
+        updateThemeButton();
+
+    });
+
+
+    updateThemeButton();
+
+}
+
+
+/*
+ * =========================================================
  * ERROR PAGE
  * =========================================================
  */
@@ -538,6 +771,10 @@ function renderError() {
  */
 
 function init() {
+
+    setupMobileNavigation();
+
+    setupTheme();
 
     const project =
         getProjectFromURL();

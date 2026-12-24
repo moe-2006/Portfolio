@@ -216,11 +216,10 @@
 .cloud-4 {
     bottom: 12%;
     left: 43%;
-    opacity: 0;
-
-    scale: 2.0
-    
+    opacity: 0.68;
+    scale: 0.75;
 }
+
 
 
 .cloud-4 .cloud-shape {
@@ -322,6 +321,51 @@
     transform: translateY(0);
 }
 
+/* =========================================================
+   STARS
+   ========================================================= */
+
+[data-theme="dark"] .star {
+    animation:
+        star-twinkle 4s ease-in-out infinite;
+}
+
+
+/*
+   Different timings prevent the stars from
+   pulsing together.
+*/
+
+[data-theme="dark"] .star:nth-child(2n) {
+    animation-duration: 5.5s;
+    animation-delay: -2s;
+}
+
+[data-theme="dark"] .star:nth-child(3n) {
+    animation-duration: 7s;
+    animation-delay: -4s;
+}
+
+[data-theme="dark"] .star:nth-child(5n) {
+    animation-duration: 3.5s;
+    animation-delay: -1s;
+}
+
+
+@keyframes star-twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+
+}
 
 /* =========================================================
    ACCESSIBILITY

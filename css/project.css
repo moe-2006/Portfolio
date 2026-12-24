@@ -12,6 +12,9 @@
             #ffffff 100%
         );
 }
+[data-theme="dark"] .project-page {
+    background: var(--page-bg);
+}
 
 
 /* -------------------------
@@ -229,6 +232,7 @@
 
 .admin-image img {
     width: 100%;
+    height: auto;
 }
 
 

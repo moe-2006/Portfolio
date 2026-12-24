@@ -10,9 +10,48 @@
         name="description"
         content="Mohaned Abdalla — Computer Science student, developer, and mathematics minor."
     >
+    <link rel="canonical" href="https://mohanedabdalla.com/">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mohaned Abdalla">
+    <meta property="og:url" content="https://mohanedabdalla.com/">
+    <meta property="og:title" content="Mohaned Abdalla | Computer Science">
+    <meta
+        property="og:description"
+        content="Mohaned Abdalla — Computer Science student, developer, and mathematics minor."
+    >
+    <meta
+        property="og:image"
+        content="https://mohanedabdalla.com/assets/images/og-preview.png"
+    >
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta
+        property="og:image:alt"
+        content="Mohaned Abdalla, Computer Science and Mathematics"
+    >
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mohaned Abdalla | Computer Science">
+    <meta
+        name="twitter:description"
+        content="Mohaned Abdalla — Computer Science student, developer, and mathematics minor."
+    >
+    <meta
+        name="twitter:image"
+        content="https://mohanedabdalla.com/assets/images/og-preview.png"
+    >
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/animations.css">
+    <script>
+        (() => {
+            if (localStorage.getItem("portfolio-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        })();
+    </script>
 </head>
 
 <body>
@@ -24,10 +63,11 @@
         <nav class="navbar">
             <a href="#home" class="nav-logo">MA.</a>
 
-            <div class="nav-links">
+            <div class="nav-links" id="primary-navigation">
                 <a href="#about">About</a>
                 <a href="#projects">Work</a>
                 <a href="#experience">Experience</a>
+                <a href="#extracurriculars">Extracurriculars</a>
                 <a href="#contact">Contact</a>
                 <a href="assets/resume/resume.pdf" class="nav-resume">
                     Resume ↗
@@ -35,9 +75,30 @@
             </div>
 
             <button
+                id="theme-toggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch to night mode"
+                aria-pressed="false"
+            >
+                <span class="theme-icon" aria-hidden="true">
+                    <svg class="theme-icon-moon" viewBox="0 0 24 24">
+                        <path d="M20.8 14.1A8.7 8.7 0 0 1 9.9 3.2 8.9 8.9 0 1 0 20.8 14.1Z"></path>
+                    </svg>
+                    <svg class="theme-icon-sun" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                    </svg>
+                </span>
+                <span class="theme-label">Night Mode</span>
+            </button>
+
+            <button
                 class="mobile-menu-button"
+                type="button"
                 aria-label="Open navigation menu"
                 aria-expanded="false"
+                aria-controls="primary-navigation"
             >
                 <span></span>
                 <span></span>
@@ -71,6 +132,29 @@
     <div class="cloud cloud-4">
         <div class="cloud-shape"></div>
     </div>
+    <div class="cloud cloud-5">
+        <div class="cloud-shape"></div>
+    </div>
+    <div class="stars" aria-hidden="true">
+    <span class="star star-1"></span>
+    <span class="star star-2"></span>
+    <span class="star star-3"></span>
+    <span class="star star-4"></span>
+    <span class="star star-5"></span>
+    <span class="star star-6"></span>
+    <span class="star star-7"></span>
+    <span class="star star-8"></span>
+    <span class="star star-9"></span>
+    <span class="star star-10"></span>
+    <span class="star star-11"></span>
+    <span class="star star-12"></span>
+    <span class="star star-13"></span>
+    <span class="star star-14"></span>
+    <span class="star star-15"></span>
+    <span class="star star-16"></span>
+    <span class="star star-17"></span>
+    <span class="star star-18"></span>
+</div>
 
 </div>
 
@@ -86,8 +170,8 @@
                 </h1>
 
                 <p class="hero-description">
-                    I build software, web systems, and other things
-                    I find interesting.
+                    <span>I'm a doer of many things!</span>
+                    <span>Here's what I've been up to.</span>
                 </p>
 
                 <div class="hero-links">
@@ -96,7 +180,7 @@
                     </a>
 
                     <a
-                        href="https://github.com/"
+                        href="https://github.com/moe-2006"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="text-link"
@@ -105,7 +189,7 @@
                     </a>
 
                     <a
-                        href="https://linkedin.com/"
+                        href="https://linkedin.com/in/mohanedabdalla"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="text-link"
@@ -136,26 +220,34 @@
             <div class="about-grid">
 
                 <h2>
-                    Building things that
-                    <span>actually get used.</span>
+                    Building technology
+                    <span>for my communities.</span>
                 </h2>
 
                 <div class="about-copy">
                     <p>
                         I'm a Computer Science student at Arizona State
-                        University with a minor in Mathematics.
+                        University with a minor in Mathematics. I build software
+                        to solve practical problems, including a website and
+                        content management system for a nonprofit close to my
+                        heart.
                     </p>
 
                     <p>
-                        I'm interested in software engineering, systems,
-                        cybersecurity, web development, and the mathematics
-                        behind computing.
+                        As a first-generation Sudanese-American, I know how
+                        access to resources and strong communities can shape
+                        opportunity. That perspective informs how I approach
+                        technology: as a way to support people and make useful
+                        resources easier to access.
                     </p>
 
                     <p>
-                        This site is a collection of projects I've worked on,
-                        problems I've solved, and things I've learned along
-                        the way.
+                        Outside the classroom, I help lead cultural
+                        organizations, manage event budgets, and coordinate
+                        with volunteers and partner organizations. These
+                        experiences have taught me to listen, communicate
+                        across teams, and keep the people using a system at
+                        the center of how I build it.
                     </p>
                 </div>
 
@@ -214,46 +306,81 @@
 
             <div class="experience-list">
 
-                <!-- Add/remove experience rows as needed -->
-                <article class="experience-item">
+                <article class="experience-item experience-item-compact">
 
                     <div class="experience-year">
-                        Present
+                        Jan 2024 - Present
                     </div>
 
                     <div class="experience-main">
-                        <h3>Your Position</h3>
-                        <p>Your Organization</p>
-                    </div>
-
-                    <div class="experience-description">
-                        <p>
-                            Add a short description of what you do here
-                            and the work you're responsible for.
-                        </p>
+                        <h3>Customer Service Associate</h3>
+                        <p>Goodwill of Central and Northern Arizona</p>
                     </div>
 
                 </article>
 
+            </div>
 
-                <article class="experience-item">
+        </section>
 
-                    <div class="experience-year">
-                        2026
+
+        <!-- =========================
+             EXTRACURRICULARS
+        ========================== -->
+        <section id="extracurriculars" class="section extracurricular-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="section-number">
+                        04 / Campus &amp; Community
                     </div>
 
-                    <div class="experience-main">
-                        <h3>Another Position</h3>
-                        <p>Organization</p>
-                    </div>
+                    <h2>Extracurriculars.</h2>
+                </div>
 
-                    <div class="experience-description">
-                        <p>
-                            Another experience, leadership role,
-                            internship, or organization can go here.
-                        </p>
-                    </div>
+            </div>
 
+            <div class="extracurricular-list">
+
+                <article class="extracurricular-item">
+                    <div class="extracurricular-main">
+                        <h3>Sudanese American Association</h3>
+                        <p>Internal Vice President; Treasurer (previous academic year)</p>
+                    </div>
+                    <p class="extracurricular-description">
+                        Lead internal logistics for events with 100+ attendees,
+                        coordinating budgets, planning, and communication while
+                        representing SAA with other organizations. As treasurer,
+                        established independent banking and coordinated more
+                        than $10,000 in event expenses over the past two years.
+                    </p>
+                </article>
+
+                <article class="extracurricular-item">
+                    <div class="extracurricular-main">
+                        <h3>ColorStack at ASU</h3>
+                        <p>Co-founding Chapter Member; Vice President</p>
+                    </div>
+                </article>
+
+                <article class="extracurricular-item">
+                    <div class="extracurricular-main">
+                        <h3>Alpha Lambda Mu Fraternity</h3>
+                        <p>Member</p>
+                    </div>
+                </article>
+
+                <article class="extracurricular-item">
+                    <div class="extracurricular-main">
+                        <h3>Sudanese Youth for Change</h3>
+                        <p>Event Coordinator</p>
+                    </div>
+                    <p class="extracurricular-description">
+                        Coordinate event logistics, secure venues, and work
+                        with volunteers to deliver community events, including
+                        an annual fundraising dinner that raised $35,000 in one night.
+                    </p>
                 </article>
 
             </div>
@@ -267,7 +394,7 @@
         <section class="section education-section">
 
             <div class="section-number">
-                04 / Education
+                05 / Education
             </div>
 
             <div class="education-grid">
@@ -304,12 +431,8 @@
         ========================== -->
         <section id="contact" class="contact-section">
 
-            <div class="contact-cloud cloud cloud-contact" aria-hidden="true">
-                <div class="cloud-shape"></div>
-            </div>
-
             <p class="contact-label">
-                05 / Contact
+                06 / Contact
             </p>
 
             <h2>
@@ -318,15 +441,27 @@
             </h2>
 
             <a
-                href="mailto:YOUR-EMAIL-HERE"
+                href="mailto:mabdal10@asu.edu"
                 class="contact-email"
             >
                 Get in touch ↗
             </a>
 
             <div class="contact-links">
-                <a href="https://github.com/" target="_blank">GitHub ↗</a>
-                <a href="https://linkedin.com/" target="_blank">LinkedIn ↗</a>
+                <a
+                    href="https://github.com/moe-2006"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub ↗
+                </a>
+                <a
+                    href="https://linkedin.com/in/mohanedabdalla"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    LinkedIn ↗
+                </a>
             </div>
 
         </section>
