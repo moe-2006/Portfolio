@@ -357,7 +357,7 @@ function setupTheme() {
     }
 
 
-    function scheduleShootingStar() {
+    function scheduleShootingStar(firstAfterThemeChange = false) {
 
         window.clearTimeout(shootingStarTimer);
 
@@ -375,7 +375,9 @@ function setupTheme() {
 
 
         const delay =
-            4000 + Math.floor(Math.random() * 4001);
+            firstAfterThemeChange
+                ? 1000
+                : 4000 + Math.floor(Math.random() * 4001);
 
 
         shootingStarTimer =
@@ -432,7 +434,7 @@ function setupTheme() {
         );
         toggle.setAttribute("aria-pressed", String(isDark));
 
-        scheduleShootingStar();
+        scheduleShootingStar(isDark);
 
     }
 
